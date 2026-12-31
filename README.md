@@ -114,9 +114,7 @@ commands in order, marked by machine.
 - The detectors are surrogates, not trained models, and several parameters are assumptions. The sensitivity
   runs show which results depend on them: BBKR's lead needs a part of its structural channel to be impossible
   to hide, and ROCKET's exposure depends on how many network records count as one encryption.
-- The testbed has been run on one machine over loopback, never on two VMs. Steps for `netem`, the firewall and
-  the network setup are untested.
-- There is no licence file yet. Choose one before the repository is made public.
+- The testbed has been run on one machine over loopback, never on two VMs.
 
 ## Sources
 

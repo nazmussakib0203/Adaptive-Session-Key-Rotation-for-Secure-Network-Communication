@@ -1,0 +1,18 @@
+{
+  "phase": "12",
+  "status": "complete",
+  "git_tag": "phase-12-rq3-rocket",
+  "date": "2026-12-25",
+  "test_counts": {
+    "passed": 184
+  },
+  "coverage": {
+    "src_percent": 98
+  },
+  "open_issues": [
+    "No measurement on two virtual machines exists.",
+    "TRE's published median rotation latency of 57 ms was not reproduced: the shared link model gives about 35 ms.",
+    "Several sources cited by the proposal were not opened; `docs/final/13_REFERENCES.md` marks them.",
+    "The project has no licence file."
+  ]
+}

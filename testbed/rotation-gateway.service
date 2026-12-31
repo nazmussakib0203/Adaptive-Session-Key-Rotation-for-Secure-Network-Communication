@@ -1,0 +1,20 @@
+[Unit]
+Description=Key rotation lab gateway (isolated lab only)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=lab
+WorkingDirectory=/home/lab/netsec
+# Remove the next line when the system OpenSSL is 3.5 or newer.
+Environment=LIBCRYPTO=/opt/openssl-3.5/lib64/libcrypto.so.3
+ExecStart=/usr/bin/taskset -c 0 /home/lab/netsec/.venv/bin/python testbed/gateway_agent.py --listen 192.168.56.10
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+PrivateTmp=true
+IPAddressDeny=any
+IPAddressAllow=192.168.56.0/24 localhost
+
+[Install]
+WantedBy=multi-user.target

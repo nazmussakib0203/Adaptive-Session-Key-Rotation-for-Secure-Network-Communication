@@ -1,0 +1,7 @@
+# Main grid, hybrid regime (RQ1 and RQ2). Results use TEST seeds only.
+regime: hybrid
+policies: [static, bbkr, tre, calis, rocket]
+influence: [0.0, 0.25, 0.5, 0.75, 1.0]
+lag_s: [0, 300, 900, 1800]
+seed_set: test
+seeds: 20

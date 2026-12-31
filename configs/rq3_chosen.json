@@ -1,0 +1,24 @@
+{
+  "knobs": {
+    "max_age_s": 0,
+    "min_gap_s": 1200,
+    "jitter": 0.1,
+    "recovery_limit": 1.0,
+    "evidence_epochs": 1
+  },
+  "feasible_on_tune": true,
+  "best_response": {
+    "bbkr": {
+      "adversary.menu": [
+        "mimic"
+      ],
+      "adversary.initial_stealth": 1.0
+    },
+    "hardened": {
+      "adversary.menu": [
+        "mimic"
+      ],
+      "adversary.initial_stealth": 1.0
+    }
+  }
+}

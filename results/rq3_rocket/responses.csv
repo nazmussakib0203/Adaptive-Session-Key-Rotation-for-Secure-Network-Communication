@@ -1,0 +1,17 @@
+policy,label,mean_exposure_s
+hardened_rocket,baseline_drift_0.5,1601.77
+hardened_rocket,baseline_drift_1.0,1535.51
+hardened_rocket,blend_0.5,1582.97
+hardened_rocket,blend_1.0,1603.14
+hardened_rocket,pulse_0.5,1645.47
+hardened_rocket,pulse_1.0,1618.16
+hardened_rocket,steer_conditions_0.5,1603.63
+hardened_rocket,steer_conditions_1.0,1563.47
+rocket,baseline_drift_0.5,1006.83
+rocket,baseline_drift_1.0,1023.65
+rocket,blend_0.5,1070.17
+rocket,blend_1.0,1116.47
+rocket,pulse_0.5,1182.26
+rocket,pulse_1.0,1179.77
+rocket,steer_conditions_0.5,1312.19
+rocket,steer_conditions_1.0,1389.53

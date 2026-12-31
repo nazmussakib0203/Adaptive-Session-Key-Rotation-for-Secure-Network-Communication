@@ -1,0 +1,17 @@
+policy,label,mean_exposure_s
+bbkr,baseline_drift_0.5,1268.4
+bbkr,baseline_drift_1.0,1269.16
+bbkr,blend_0.5,1294.02
+bbkr,blend_1.0,1299.68
+bbkr,mimic_0.5,1473.76
+bbkr,mimic_1.0,1507.95
+bbkr,pulse_0.5,1373.03
+bbkr,pulse_1.0,1389.69
+hardened,baseline_drift_0.5,1270.54
+hardened,baseline_drift_1.0,1271.3
+hardened,blend_0.5,1295.97
+hardened,blend_1.0,1301.67
+hardened,mimic_0.5,1498.86
+hardened,mimic_1.0,1527.11
+hardened,pulse_0.5,1403
+hardened,pulse_1.0,1425.89

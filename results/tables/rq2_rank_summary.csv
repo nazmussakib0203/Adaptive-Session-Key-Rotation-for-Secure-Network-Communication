@@ -1,0 +1,4 @@
+ordering,spearman,ci_low,ci_high,kendall,flipped_pairs,split_half_reference,verdict
+exposure,0.99375,0.99375,1,0.9875,0.00625,0.955219,negative result: classical ordering carries over
+cpu,1,1,1,1,0,0.99175,negative result: classical ordering carries over
+efficiency,1,1,1,1,0,0.985188,negative result: classical ordering carries over

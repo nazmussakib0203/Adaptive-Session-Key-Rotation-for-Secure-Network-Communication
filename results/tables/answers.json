@@ -1,0 +1,33 @@
+{
+  "rq1": {
+    "order": [
+      "rocket",
+      "bbkr",
+      "calis",
+      "tre",
+      "static"
+    ],
+    "best": "rocket",
+    "runner_up": "bbkr",
+    "lead_min": 4.112909677604166,
+    "lead_low": 2.833944962247396,
+    "lead_high": 5.453426738945311,
+    "clear": true
+  },
+  "rq2": {
+    "spearman": 1.0,
+    "ci_low": 1.0,
+    "ci_high": 1.0,
+    "verdict": "negative result: classical ordering carries over"
+  },
+  "rq3": {
+    "classical": false,
+    "hybrid": false,
+    "success": false
+  },
+  "rq3_rocket": {
+    "classical": false,
+    "hybrid": false,
+    "success": false
+  }
+}

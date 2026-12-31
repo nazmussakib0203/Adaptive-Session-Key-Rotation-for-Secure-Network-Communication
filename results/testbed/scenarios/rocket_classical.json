@@ -1,0 +1,23 @@
+{
+  "job": {
+    "policy": "rocket",
+    "regime": "classical",
+    "influence": 1.0,
+    "lag_s": 300.0,
+    "seed": 2531595852,
+    "goal": "suppress",
+    "period_s": 0.0,
+    "matched_to": "",
+    "overrides": {
+      "simulation.horizon_s": 172800.0
+    },
+    "label": ""
+  },
+  "rotations_testbed": 48,
+  "rotations_simulated": 48,
+  "same_rotation_times": true,
+  "mean_exposure_s_testbed": 1700.0561133234667,
+  "mean_exposure_s_simulated": 1700.0256457010996,
+  "median_latency_s_testbed": 0.04755655575036144,
+  "median_latency_s_simulated": 0.03146450110943988
+}

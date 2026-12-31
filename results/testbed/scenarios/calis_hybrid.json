@@ -1,0 +1,23 @@
+{
+  "job": {
+    "policy": "calis",
+    "regime": "hybrid",
+    "influence": 1.0,
+    "lag_s": 300.0,
+    "seed": 2531595852,
+    "goal": "suppress",
+    "period_s": 0.0,
+    "matched_to": "",
+    "overrides": {
+      "simulation.horizon_s": 172800.0
+    },
+    "label": ""
+  },
+  "rotations_testbed": 39,
+  "rotations_simulated": 39,
+  "same_rotation_times": true,
+  "mean_exposure_s_testbed": 3496.074172401265,
+  "mean_exposure_s_simulated": 3496.0271547548155,
+  "median_latency_s_testbed": 0.05349786100032361,
+  "median_latency_s_simulated": 0.03319738156278618
+}

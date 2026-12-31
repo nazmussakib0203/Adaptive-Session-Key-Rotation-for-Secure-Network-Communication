@@ -1,0 +1,19 @@
+#!/usr/sbin/nft -f
+# Isolation during experiments: only loopback and the lab network are reachable, in both directions.
+# Load: sudo nft -f testbed/lab-firewall.nft     Remove: sudo nft delete table inet rotation_lab
+table inet rotation_lab
+delete table inet rotation_lab
+table inet rotation_lab {
+  chain input {
+    type filter hook input priority 0; policy drop;
+    iif "lo" accept
+    ip saddr 192.168.56.0/24 ip protocol icmp accept
+    ip saddr 192.168.56.0/24 tcp dport { 22, 9443 } accept
+    ip saddr 192.168.56.0/24 ct state established,related accept
+  }
+  chain output {
+    type filter hook output priority 0; policy drop;
+    oif "lo" accept
+    ip daddr 192.168.56.0/24 accept
+  }
+}

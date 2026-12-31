@@ -1,0 +1,32 @@
+# RQ3: search ranges, budget and test design for the hardened policy. Protocol: docs/RQ3_PLAN.md.
+base_policy: bbkr
+knobs:
+  max_age_s: [0, 3600, 7200, 14400, 28800, 43200]
+  min_gap_s: [0, 300, 600, 1200, 1800]
+  jitter: [0.0, 0.05, 0.1, 0.2, 0.3]
+  recovery_limit: [1.0, 0.3, 0.1, 0.05, 0.02]
+  evidence_epochs: [1, 2, 3, 4]
+disabled: {max_age_s: 0, min_gap_s: 0, jitter: 0.0, recovery_limit: 1.0, evidence_epochs: 1}
+regimes: [classical, hybrid]
+tune:
+  seed_set: tune
+  seeds: 8
+  budget: 32          # random knob combinations tried
+  influence: [0.5, 1.0]
+  lag_s: [0, 900]
+  search_seed: 7
+test:
+  seed_set: test
+  first_seed: 20      # skips the 20 TEST seeds of the main grid, which chose the base policy
+  seeds: 30
+  influence: [0.5, 1.0]
+  lag_s: [0, 900]
+unseen_menu: [blend]
+supplement:           # extra tests that do not affect the verdict
+  fully_hideable: {telemetry.bbkr_evadable: [1.0, 1.0, 1.0]}   # BBKR channels that the attacker can hide
+responses:            # candidate attacks when the adversary is re-optimised against each policy
+  - [mimic]
+  - [pulse]
+  - [baseline_drift]
+  - [blend]
+response_stealth: [0.5, 1.0]

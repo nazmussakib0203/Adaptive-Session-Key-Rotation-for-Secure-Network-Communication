@@ -1,0 +1,137 @@
+# Every model parameter: value, unit and source. "ASSUMPTION" marks anything not taken from a source.
+# Reference numbers follow the proposal's reference list.
+simulation:
+  horizon_s: {value: 604800, unit: s, source: "[4] Section 5: 168-hour evaluation trace"}
+  epoch_s: {value: 5.0, unit: s, source: "ASSUMPTION: one BBKR event every 5 s; [1] detects in 12 to 18 s, which is 3 to 4 smoothed updates"}
+link:
+  one_way_latency_s: {value: 0.010, unit: s, source: "ASSUMPTION: 20 ms round trip, a regional path; [5] measured a local network only"}
+  jitter_s: {value: 0.001, unit: s, source: "ASSUMPTION: 10 % of one-way latency"}
+  loss: {value: 0.001, unit: probability, source: "ASSUMPTION: 0.1 % packet loss"}
+  initial_timeout_s: {value: 1.0, unit: s, source: "RFC 6298: initial retransmission timeout of 1 second, doubled after each loss"}
+  max_retries: {value: 6, unit: count, source: "ASSUMPTION: a rotation is abandoned after six retransmissions of one message"}
+  mss_bytes: {value: 1460, unit: B, source: "Ethernet MTU 1500 minus 40 bytes of IPv4 and TCP headers"}
+gateway:
+  cores: {value: 1, unit: count, source: "ASSUMPTION: one core serves the modelled sessions"}
+static:
+  period_s: {value: 86400, unit: s, source: "Proposal Section 5.1: 24-hour control"}
+compromise:
+  mean_interval_s: {value: 43200, unit: s, source: "ASSUMPTION: a new compromise attempt every 12 h on average, so that a run holds several"}
+  quiet_quantiles: {value: [[0.0, 0.0], [0.5, 19.15], [0.73, 29.75], [0.95, 40.75], [1.0, 50.0]], unit: "[probability, minutes]", source: "[1] Table 4 (median 19.4, 73 % under 30, 95th percentile 41) minus 0.25 min of detection; end point from Figure 6. ASSUMPTION: this delay is time before the attacker acts visibly"}
+telemetry:
+  bbkr_offset: {value: 6.871, unit: score, source: "Derived so that per-event FPR at trust 0.35 is the 2.3 % of [1] Table 2"}
+  bbkr_shift: {value: [2.211, 1.829, 2.966], unit: "standard deviations (behavioural, contextual, structural)", source: "[1] Table 2: d = sqrt(2) * inverse normal of the channel AUCs 0.941, 0.902, 0.982"}
+  bbkr_correlation: {value: 0.296, unit: correlation, source: "Derived so that the unified AUC is the 0.991 of [1] Table 2"}
+  bbkr_autocorrelation: {value: 0.27, unit: correlation per epoch, source: "Derived so that false rotations are the 0.4 per 24 h of [1] Section 4.4"}
+  bbkr_evadable: {value: [1.0, 1.0, 0.5], unit: "fraction (behavioural, contextual, structural)", source: "ASSUMPTION: half the structural shift cannot be hidden; [1] Section 4.1 calls that channel inherently resistant to mimicry but gives no figure"}
+  tre_benign: {value: 0.30, unit: score, source: "ASSUMPTION: [4] gives no benign score"}
+  tre_overt: {value: 0.82, unit: score, source: "[4] Section 6.1: unconstrained score"}
+  tre_evasive: {value: 0.55, unit: score, source: "[4] Section 6.1: combined score under evasion"}
+  tre_noise_sd: {value: 0.01, unit: score, source: "ASSUMPTION: must be below about 0.012, or an evasive score of 0.55 would cross 0.60 before the 49.1 min reported in [4]"}
+  tre_spike_scale: {value: 0.10, unit: score, source: "ASSUMPTION: benign false-alarm heights fall off exponentially"}
+  tre_spike_window_probability: {value: 0.018, unit: probability per 30 min, source: "[4]: initial FPR 2.8 % minus the 1 % of the trend test. ASSUMPTION: the FPR is counted per 30-min window"}
+  tre_subticks: {value: 10, unit: count, source: "[4]: score every 500 ms, so ten per 5 s epoch"}
+  entropy_mean: {value: 3.5, unit: bits, source: "ASSUMPTION: benign payload entropy; [2] gives only the 5.59 maximum"}
+  entropy_sd: {value: 0.5, unit: bits, source: "ASSUMPTION"}
+  payload_mean: {value: 300.0, unit: B, source: "ASSUMPTION: benign packet size; [2] gives only the 765 maximum"}
+  payload_sd: {value: 100.0, unit: B, source: "ASSUMPTION"}
+  slow_correlation: {value: 0.99, unit: correlation per epoch, source: "ASSUMPTION: context and operating conditions drift over about 8 min"}
+  afn_mean: {value: 33.0, unit: AFN, source: "[3] Section III: 1.2 V and 30 C"}
+  afn_sd: {value: 3.0, unit: AFN, source: "ASSUMPTION"}
+  afn_low: {value: 20.0, unit: AFN, source: "[3] Figure 7: slow end of the characterised range"}
+  afn_high: {value: 45.0, unit: AFN, source: "[3] Figure 7: fast end of the characterised range"}
+  record_rate: {value: 1.0, unit: records/s, source: "ASSUMPTION: one record per second, the event rate [1] uses in its sizing example. Each record counts as one encryption for ROCKET"}
+  record_burst_sd: {value: 0.0, unit: log standard deviation, source: "ASSUMPTION: the benign record rate is constant, 0 is off. The ROCKET part of RQ3 sets it to test bursty traffic"}
+  exfiltration_factor: {value: 2.0, unit: ratio, source: "ASSUMPTION: visible attacker activity doubles the record rate"}
+bbkr:
+  weight_behavioural: {value: 1.5, unit: none, source: "[1] Section 3.5"}
+  weight_contextual: {value: 1.0, unit: none, source: "[1] Section 3.5"}
+  weight_structural: {value: 2.5, unit: none, source: "[1] Section 3.5"}
+  smoothing: {value: 0.7, unit: none, source: "[1] Eq. 18"}
+  threshold: {value: 0.35, unit: trust, source: "[1] Eq. 19"}
+tre:
+  alpha: {value: 0.65, unit: none, source: "[4] Eq. 1"}
+  theta_initial: {value: 0.60, unit: score, source: "[4] Algorithm 1"}
+  theta_min: {value: 0.40, unit: score, source: "[4] Eq. 2"}
+  theta_max: {value: 0.90, unit: score, source: "[4] Eq. 2"}
+  gamma: {value: 0.05, unit: none, source: "[4] Section 4.3"}
+  target_fpr: {value: 0.02, unit: probability, source: "[4] Section 4.3"}
+  update_window_s: {value: 86400, unit: s, source: "[4] Section 4.3"}
+  drift_guard_sd: {value: 0.5, unit: standard deviations, source: "[4] Section 4.1"}
+  trend_window_s: {value: 1800, unit: s, source: "[4] Section 6.1"}
+  trend_points: {value: 30, unit: count, source: "ASSUMPTION: the 30-min series is tested on one-minute means"}
+  trend_p: {value: 0.01, unit: probability, source: "[4] Section 6.1"}
+calis:
+  weight_entropy: {value: 0.6, unit: none, source: "[2] Eq. 3"}
+  weight_payload: {value: 0.4, unit: none, source: "[2] Eq. 3"}
+  entropy_max: {value: 5.59, unit: bits, source: "[2] Section 5"}
+  payload_max: {value: 765, unit: B, source: "[2] Section 5"}
+  sensitivity_floor: {value: 0.1, unit: none, source: "[2] Section 5.2 and the authors' notebook"}
+  frequency_scale_rph: {value: 6.0, unit: rotations/h, source: "Authors' notebook: max(sensitivity, 0.1)/10 per minute; matches the 10-min example in [2] Section 5.4"}
+  k_min_rph: {value: 0.1, unit: rotations/h, source: "[2] Eq. 6"}
+rocket:
+  threshold: {value: 0.95, unit: fraction of key, source: "[3] Section IV"}
+  bin_centres: {value: [20, 25, 30, 35, 40, 45], unit: AFN, source: "ASSUMPTION: 5-unit bins; [3] does not state its bin width"}
+  traces: {value: [4480, 3690, 2360, 1930, 1740, 1430], unit: traces, source: "[3] Figure 7, digitised (about 50 traces of reading error), minimum per bin as in [3]"}
+  bin_half_width: {value: 2.5, unit: AFN, source: "Follows from the 5-unit bins"}
+validation:
+  seeds: {value: 12, unit: count, source: "ASSUMPTION: first TUNE seeds; about 170 compromises"}
+  bbkr_median_min: {value: [19.4, 3.0], unit: "[target, tolerance] min", source: "[1] Table 4"}
+  bbkr_p95_min: {value: [41.0, 5.0], unit: "[target, tolerance] min", source: "[1] Table 4"}
+  bbkr_detection_s: {value: [15.0, 3.0], unit: "[target, tolerance] s", source: "[1] Section 4.3: 12 to 18 s"}
+  bbkr_auc: {value: [0.991, 0.003], unit: "[target, tolerance]", source: "[1] Table 2"}
+  bbkr_fpr: {value: [0.023, 0.004], unit: "[target, tolerance]", source: "[1] Table 2"}
+  bbkr_false_rotations_per_day: {value: [0.4, 0.15], unit: "[target, tolerance]", source: "[1] Section 4.4"}
+  bbkr_benign_trust: {value: [0.98, 0.02], unit: "[target, tolerance]", source: "[1] Section 4.3"}
+  tre_quiet_quantiles: {value: [[0.0, 0.0], [0.55, 8.2], [1.0, 48.0]], unit: "[probability, minutes]", source: "[4] Figure 5 caption and Table 4"}
+  tre_mttr_min: {value: [8.2, 1.5], unit: "[target, tolerance] min", source: "[4] Section 5.4, median"}
+  tre_fpr: {value: [0.028, 0.008], unit: "[target, tolerance] per 30-min window", source: "[4] Section 5.1"}
+  tre_evasion_detected_min: {value: 49.1, unit: min from attack onset, source: "[4] Section 6.1, a single reported event, so it is compared with the central 95 % of simulated times"}
+  calis_interval_min: {value: [10.0, 0.1], unit: "[target, tolerance] min at sensitivity 1", source: "[2] Section 5.4"}
+  rocket_traces_at_40: {value: [1800, 100], unit: "[target, tolerance] traces", source: "[3] Section V"}
+  schedule_tolerance: {value: 0.02, unit: relative, source: "ASSUMPTION: simulated key lifetime against the formula"}
+crypto:
+  test_rate_per_s: {value: 100, unit: 1/s, source: "[5] Section 3.2: transactions per second during the CPU measurement"}
+  vm_cores: {value: 1, unit: count, source: "ASSUMPTION: [5] does not state how many cores its CPU percentages cover"}
+  classical_client_cpu_pct: {value: 3.72, unit: percent, source: "[5] Table 4"}
+  classical_gateway_cpu_pct: {value: 14.61, unit: percent, source: "[5] Table 4"}
+  classical_client_delay_s: {value: 0.000294, unit: s, source: "[5] client TCP-to-TLS layer, p50, 4 KB"}
+  classical_bytes_up: {value: 32, unit: B, source: "[5] Table 4"}
+  classical_bytes_down: {value: 32, unit: B, source: "RFC 8446: an X25519 key share is 32 bytes in both directions"}
+  hybrid_client_cpu_pct: {value: 8.71, unit: percent, source: "[5] Table 4"}
+  hybrid_gateway_cpu_pct: {value: 15.46, unit: percent, source: "[5] Table 4"}
+  hybrid_client_delay_s: {value: 0.001903, unit: s, source: "[5] client TCP-to-TLS layer, p50, 4 KB"}
+  hybrid_bytes_up: {value: 1216, unit: B, source: "[5] Table 4; draft-ietf-tls-ecdhe-mlkem-05"}
+  hybrid_bytes_down: {value: 1120, unit: B, source: "draft-ietf-tls-ecdhe-mlkem-05"}
+load:
+  sessions: {value: 10000, unit: count, source: "ASSUMPTION: matches the 10,000 identities in the sizing example of [1] Section 4.4"}
+  history_arrivals: {value: 2000, unit: count, source: "ASSUMPTION: queue history simulated before each rotation"}
+  overload_s: {value: 3600, unit: s, source: "ASSUMPTION: an overloaded gateway is assumed to have been overloaded for one hour"}
+adversary:
+  full_evasion_throughput: {value: 0.07, unit: share of unconstrained, source: "[4] Section 6.1. Known bias: the figure is TRE's and is applied to every policy"}
+  initial_stealth: {value: 0.5, unit: none, source: "ASSUMPTION: the attacker starts half-way between fast and hidden"}
+  stealth_step: {value: 0.25, unit: none, source: "ASSUMPTION"}
+  comfortable_hold_s: {value: 21600, unit: s, source: "ASSUMPTION: after holding a key for 6 h the attacker trades some stealth for speed"}
+  provoke_every_s: {value: 1800, unit: s, source: "Follows from the 30-min false-positive window assumed for TRE"}
+  baseline_events: {value: 500, unit: events, source: "[1] Section 3.3: sliding window of the contextual baseline"}
+  menu: {value: [], unit: action names, source: "Empty: use the policy's own attack list. RQ3 sets it to test strategies held back during tuning"}
+metrics:
+  held_s: {value: 3600, unit: s, source: "ASSUMPTION: a policy counts as suppressed when a visible attacker keeps the key for an hour"}
+measured:
+  classical_client_cpu_s: {value: 0.000057, unit: s, source: "Local OpenSSL 3.5.10 benchmark, X25519 keygen + decapsulate (RESEARCH_LOG.md)"}
+  classical_gateway_cpu_s: {value: 0.000059, unit: s, source: "Local OpenSSL 3.5.10 benchmark, X25519 encapsulate"}
+  hybrid_client_cpu_s: {value: 0.000114, unit: s, source: "Local OpenSSL 3.5.10 benchmark, X25519MLKEM768 keygen + decapsulate"}
+  hybrid_gateway_cpu_s: {value: 0.000073, unit: s, source: "Local OpenSSL 3.5.10 benchmark, X25519MLKEM768 encapsulate"}
+hardened:
+  max_age_s: {value: 0, unit: s, source: "RQ3 knob, 0 is off; range in configs/grid_rq3.yaml. Idea: key-use cap, NIST SP 800-57 Part 1"}
+  min_gap_s: {value: 0, unit: s, source: "RQ3 knob, 0 is off. Idea: bounded defence periods, Li and Zheng, arXiv 1905.13293"}
+  jitter: {value: 0.0, unit: share of tau, source: "RQ3 knob, 0 is off. Idea: unpredictable defender moves, van Dijk et al., FlipIt"}
+  recovery_limit: {value: 1.0, unit: trust per epoch, source: "RQ3 knob, 1 is off. Idea: limit learning on suspicious feedback, Kloft and Laskov, arXiv 1003.0078"}
+  evidence_epochs: {value: 1, unit: epochs, source: "RQ3 knob, 1 is off; applies to the hybrid regime. Idea: cost-aware defence timing, Li and Zheng, arXiv 1905.13293"}
+hardened_rocket:
+  max_age_s: {value: 0, unit: s, source: "RQ3 knob, 0 is off; range in configs/grid_rq3_rocket.yaml. Idea: key-use cap, NIST SP 800-57 Part 1"}
+  min_gap_s: {value: 0, unit: s, source: "RQ3 knob, 0 is off. Idea: bounded defence periods, Li and Zheng, arXiv 1905.13293"}
+  jitter: {value: 0.0, unit: share of the budget, source: "RQ3 knob, 0 is off. Idea: unpredictable defender moves, van Dijk et al., FlipIt"}
+  max_traces: {value: 0, unit: traces, source: "RQ3 knob, 0 is off. Idea: limit trust in inputs the attacker can shape, Kloft and Laskov, arXiv 1003.0078"}
+  surge_ratio: {value: 0.0, unit: ratio, source: "RQ3 knob, 0 is off. ASSUMPTION: own design, no source"}
+  recent_window_s: {value: 300, unit: s, source: "ASSUMPTION: memory of the recent record rate"}
+  usual_window_s: {value: 3600, unit: s, source: "ASSUMPTION: memory of the usual record rate"}

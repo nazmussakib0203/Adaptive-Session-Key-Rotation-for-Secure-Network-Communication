@@ -1,0 +1,45 @@
+[project]
+name = "rotation-benchmark"
+version = "0.0.0"
+requires-python = ">=3.11,<3.12"
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "D1"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D1"]
+
+[tool.mypy]
+python_version = "3.11"
+mypy_path = "src"
+disallow_untyped_defs = true
+warn_unused_ignores = true
+
+[[tool.mypy.overrides]]
+module = ["scipy.*", "pymannkendall.*", "pandas.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "scripts"]
+testpaths = ["tests"]
+addopts = "--strict-markers"
+markers = [
+    "phase0: research pass and tooling",
+    "phase1: simulation core and static policy",
+    "phase2: telemetry and compromise model",
+    "phase3: BBKR and TRE",
+    "phase4: CALIS and ROCKET",
+    "phase5: crypto cost and gateway load",
+    "phase6: adversary",
+    "phase7: runner, metrics and controls",
+    "phase8: analysis",
+    "phase8b: hardened policy (RQ3)",
+    "phase9: packaging and reproducibility",
+    "phase10: operator console",
+    "phase11: VM testbed",
+    "phase12: final documentation",
+]
